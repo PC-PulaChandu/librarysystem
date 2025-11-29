@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    # Use H2 in-memory URL. 'testdb' is the name of the database instance.
+    url: jdbc:h2:mem:testdb
+    # Default H2 username
+    username: sa
+    # Default H2 password (usually blank)
+    password: ""
+    # H2 driver class
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      # create-drop is fine for H2 as data is ephemeral
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        # Use the correct H2 dialect
+        dialect: org.hibernate.dialect.H2Dialect
+      # Time zone property is often unnecessary for H2 in-memory testing but can remain if needed
+      jdbc:
+        time_zone: Asia/Kolkata
+
